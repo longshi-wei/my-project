@@ -1,0 +1,5 @@
+输入文本: The only limit to our realization of tomorrow is our doubts of today.
+翻译结果: Die einzige Grenze zu unserer Verwirklichung von morgen sind unsere Zweifel von heute.
+检测语言: en
+目标语言: de
+翻译策略: rule

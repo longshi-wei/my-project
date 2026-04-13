@@ -1,0 +1,67 @@
+// Multilingual NMT Process
+digraph {
+	graph [rankdir=TB splines=ortho]
+	node [fontname="Arial Bold" fontsize=18 fontweight=bold shape=box style=filled]
+	edge [fontsize=16 fontweight=bold]
+	A [label=Start color=red fillcolor=white fontcolor=black style=filled]
+	B [label="Data Preprocessing
+(SentencePiece)" color=orange fillcolor=white fontcolor=black style=filled]
+	C [label="Build Shared Vocabulary
+(32k BPE)" color=yellow fillcolor=white fontcolor=black style=filled]
+	D [label="Initialize Transformer
+Encoder-Decoder" color=green fillcolor=white fontcolor=black style=filled]
+	E [label="Dynamic Sparse
+Attention" color=blue fillcolor=white fontcolor=black style=filled]
+	F [label="Low-Rank Adaptation
+(LoRA)" color=indigo fillcolor=white fontcolor=black style=filled]
+	G [label="Disentangled
+Learning Tasks" color=violet fillcolor=white fontcolor=black style=filled]
+	H [label="Semantic
+Learning" color=purple fillcolor=white fontcolor=black style=filled]
+	I [label="Language-Specific
+Learning" color=pink fillcolor=white fontcolor=black style=filled]
+	J [label="Integrate Features
+into Decoder" color=magenta fillcolor=white fontcolor=black style=filled]
+	K [label="Joint Training
+Optimization" color=cyan fillcolor=white fontcolor=black style=filled]
+	L [label="Evaluate Performance
+(BLEU, ChrF, COMET)" color=lime fillcolor=white fontcolor=black style=filled]
+	M [label=End color=darkgreen fillcolor=white fontcolor=black style=filled]
+	A -> B
+	B -> C
+	C -> D
+	D -> E
+	E -> F
+	F -> G
+	G -> H
+	G -> I
+	H -> J
+	I -> J
+	J -> K
+	K -> L
+	L -> M
+	{
+		node [color=brown fillcolor=white fontcolor=black fontname="Arial Bold" fontsize=16 fontweight=bold height=1.5 shape=ellipse width=2.5]
+		rank=same
+		G1 [label="Separate Semantic
+and Language Features"]
+		G2 [label="Use Reconstruction
+Constraint"]
+		G -> G1
+		G1 -> G2
+	}
+	{
+		node [color=navy fillcolor=white fontcolor=black fontname="Arial Bold" fontsize=16 fontweight=bold height=1.5 shape=ellipse width=2.5]
+		rank=same
+		H1 [label="Minimize Distance
+Between Parallel Sentences"]
+		H -> H1
+	}
+	{
+		node [color=maroon fillcolor=white fontcolor=black fontname="Arial Bold" fontsize=16 fontweight=bold height=1.5 shape=ellipse width=2.5]
+		rank=same
+		I1 [label="Minimize Distance
+Between Same-Language Sentences"]
+		I -> I1
+	}
+}
